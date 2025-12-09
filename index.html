@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Multi-App Platform</title>
+</head>
+<body>
+    <header>
+        <h1>Product Marketplace</h1>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="home-container">
+                <h2>Welcome to Our Marketplace</h2>
+                <p class="home-subtitle">Choose your role to get started</p>
+                <div class="button-group">
+                    <button class="role-btn buyer-btn" onclick="navigateTo('buyer')">
+                        <span class="btn-icon">🛒</span>
+                        <span class="btn-label">Buyer</span>
+                    </button>
+                    <button class="role-btn seller-btn" onclick="navigateTo('seller')">
+                        <span class="btn-icon">📦</span>
+                        <span class="btn-label">Seller</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buyer Page -->
+        <div id="buyer-page" class="page">
+            <div class="content-container">
+                <button class="back-btn" onclick="navigateTo('home')">← Back to Home</button>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Premium Headphones">
+                    </div>
+                    <div class="product-info">
+                        <h2 class="product-title">Premium Wireless Headphones</h2>
+                        <p class="product-label">Category</p>
+                        <p class="product-category">Electronics & Audio</p>
+                        <p class="product-label">Price</p>
+                        <p class="product-price">$149.99</p>
+                        <p class="product-description">
+                            Experience superior sound quality with our premium wireless headphones. 
+                            Features active noise cancellation, 30-hour battery life, and premium build materials. 
+                            Perfect for professionals and music enthusiasts who demand the best audio experience.
+                        </p>
+                        <button class="purchase-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seller Page -->
+        <div id="seller-page" class="page">
+            <div class="content-container">
+                <button class="back-btn" onclick="navigateTo('home')">← Back to Home</button>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=400&h=300&fit=crop" alt="Artisan Coffee Beans">
+                    </div>
+                    <div class="product-info">
+                        <h2 class="product-title">Artisan Coffee Beans</h2>
+                        <p class="product-label">Category</p>
+                        <p class="product-category">Food & Beverages</p>
+                        <p class="product-label">Stock</p>
+                        <p class="product-price">500 units available</p>
+                        <p class="product-description">
+                            Sell our premium artisan coffee beans sourced from top growers worldwide. 
+                            High-quality, sustainable, and ethically traded. These beans deliver rich flavor profiles 
+                            and have strong market demand. Perfect for coffee shops, restaurants, and online retailers 
+                            looking for premium products.
+                        </p>
+                        <button class="publish-btn">List Product</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Product Marketplace. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function navigateTo(page) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            
+            const targetPage = document.getElementById(`${page}-page`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
